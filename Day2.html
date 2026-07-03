@@ -80,31 +80,31 @@
 </div>
 
 <script>
-  // Function to copy the image links
-  document.getElementById('copyButton1').addEventListener('click', function() {
-    var imageUrl = 'https://i.natgeofe.com/n/00fc74ba-0b09-454b-b554-67578b87cb5e/43169.jpg';
-    navigator.clipboard.writeText(imageUrl).then(function() {
-        alert('Image link copied to clipboard: ' + imageUrl);
-    }).catch(function(error) {
-        console.error('Failed to copy text: ', error);
-    });
-  });
+  // Deadeye: Safe clipboard copy with DOM null-checks and Secure Context guards
+  function safeCopyToClipboard(buttonId, imageUrl) {
+    var button = document.getElementById(buttonId);
+    if (!button) {
+      console.warn('DOM Element not found: ' + buttonId);
+      return;
+    }
 
-  document.getElementById('copyButton2').addEventListener('click', function() {
-    var imageUrl = 'https://example.com/image2';
-    navigator.clipboard.writeText(imageUrl).then(function() {
-        alert('Image link copied to clipboard: ' + imageUrl);
-    }).catch(function(error) {
-        console.error('Failed to copy text: ', error);
-    });
-  });
+    button.addEventListener('click', function() {
+      // Guard against environments where Clipboard API is unsupported or blocked (e.g. non-HTTPS)
+      if (!navigator || !navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+        console.error('Clipboard API not available. Cannot copy: ' + imageUrl);
+        alert('Clipboard functionality is unavailable in this environment.');
+        return;
+      }
 
-  document.getElementById('copyButton3').addEventListener('click', function() {
-    var imageUrl = 'https://example.com/image3';
-    navigator.clipboard.writeText(imageUrl).then(function() {
-        alert('Image link copied to clipboard: ' + imageUrl);
-    }).catch(function(error) {
-        console.error('Failed to copy text: ', error);
+      navigator.clipboard.writeText(imageUrl).then(function() {
+          alert('Image link copied to clipboard: ' + imageUrl);
+      }).catch(function(error) {
+          console.error('Failed to copy text: ', error);
+      });
     });
-  });
+  }
+
+  safeCopyToClipboard('copyButton1', 'https://i.natgeofe.com/n/00fc74ba-0b09-454b-b554-67578b87cb5e/43169.jpg');
+  safeCopyToClipboard('copyButton2', 'https://example.com/image2');
+  safeCopyToClipboard('copyButton3', 'https://example.com/image3');
 </script>
