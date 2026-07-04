@@ -1,0 +1,1 @@
+## 2024-07-04 - [Clipboard API Silent Crashes] Learning: [navigator.clipboard is undefined in insecure contexts (HTTP/file://), leading to silent UI crashes when writeText is called directly] Action: [Always check for navigator.clipboard existence and provide a document.execCommand fallback for environments outside secure contexts]
