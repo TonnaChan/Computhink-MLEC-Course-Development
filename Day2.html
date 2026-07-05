@@ -80,10 +80,39 @@
 </div>
 
 <script>
+  // Safely copy text to clipboard with fallback for non-secure contexts
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject) {
+      try {
+        var textArea = document.createElement("textarea");
+        textArea.value = text;
+        // Avoid scrolling to bottom
+        textArea.style.top = "0";
+        textArea.style.left = "0";
+        textArea.style.position = "fixed";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        var successful = document.execCommand('copy');
+        document.body.removeChild(textArea);
+        if (successful) {
+          resolve();
+        } else {
+          reject(new Error('Fallback: Copying text command was unsuccessful'));
+        }
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
   // Function to copy the image links
   document.getElementById('copyButton1').addEventListener('click', function() {
     var imageUrl = 'https://i.natgeofe.com/n/00fc74ba-0b09-454b-b554-67578b87cb5e/43169.jpg';
-    navigator.clipboard.writeText(imageUrl).then(function() {
+    copyToClipboard(imageUrl).then(function() {
         alert('Image link copied to clipboard: ' + imageUrl);
     }).catch(function(error) {
         console.error('Failed to copy text: ', error);
@@ -92,7 +121,7 @@
 
   document.getElementById('copyButton2').addEventListener('click', function() {
     var imageUrl = 'https://example.com/image2';
-    navigator.clipboard.writeText(imageUrl).then(function() {
+    copyToClipboard(imageUrl).then(function() {
         alert('Image link copied to clipboard: ' + imageUrl);
     }).catch(function(error) {
         console.error('Failed to copy text: ', error);
@@ -101,7 +130,7 @@
 
   document.getElementById('copyButton3').addEventListener('click', function() {
     var imageUrl = 'https://example.com/image3';
-    navigator.clipboard.writeText(imageUrl).then(function() {
+    copyToClipboard(imageUrl).then(function() {
         alert('Image link copied to clipboard: ' + imageUrl);
     }).catch(function(error) {
         console.error('Failed to copy text: ', error);
