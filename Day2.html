@@ -11,16 +11,15 @@
 </p>
 <!-- Bootstrap JS -->
 <p>
-  <script
-    src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js">
-  </script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </p>
 <!-- Include TimeCircles JS if needed -->
 <p></p>
 <p>
   <script
     src="https://cdnjs.cloudflare.com/ajax/libs/TimeCircles/1.5.3/TimeCircles.min.js"
-    defer="defer"></script>
+    defer="defer"
+  ></script>
 </p>
 <div class="container">
   <!-- Class Activities Section -->
@@ -34,20 +33,53 @@
         <div class="d-flex justify-content-center flex-wrap">
           <!-- Button group for Download Image and Copy Icon -->
           <div class="btn-group mr-2 mb-2" role="group">
-            <a class="btn btn-primary" href="https://santatracker.google.com/speedsketch.html" target="_blank" rel="noopener">Download Image 1</a>
-            <button id="copyButton1" class="btn btn-secondary" title="Copy image link" data-toggle="tooltip">
+            <a
+              class="btn btn-primary"
+              href="https://santatracker.google.com/speedsketch.html"
+              target="_blank"
+              rel="noopener"
+              >Download Image 1</a
+            >
+            <button
+              id="copyButton1"
+              class="btn btn-secondary"
+              title="Copy image link"
+              data-toggle="tooltip"
+            >
               <i class="fa fa-copy"></i>
             </button>
           </div>
           <div class="btn-group mr-2 mb-2" role="group">
-            <a class="btn btn-primary" href="https://example.com/image2" target="_blank" rel="noopener">Download Image 2</a>
-            <button id="copyButton2" class="btn btn-secondary" title="Copy image link" data-toggle="tooltip">
+            <a
+              class="btn btn-primary"
+              href="https://example.com/image2"
+              target="_blank"
+              rel="noopener"
+              >Download Image 2</a
+            >
+            <button
+              id="copyButton2"
+              class="btn btn-secondary"
+              title="Copy image link"
+              data-toggle="tooltip"
+            >
               <i class="fa fa-copy"></i>
             </button>
           </div>
           <div class="btn-group mr-2 mb-2" role="group">
-            <a class="btn btn-primary" href="https://example.com/image3" target="_blank" rel="noopener">Download Image 3</a>
-            <button id="copyButton3" class="btn btn-secondary" title="Copy image link" data-toggle="tooltip">
+            <a
+              class="btn btn-primary"
+              href="https://example.com/image3"
+              target="_blank"
+              rel="noopener"
+              >Download Image 3</a
+            >
+            <button
+              id="copyButton3"
+              class="btn btn-secondary"
+              title="Copy image link"
+              data-toggle="tooltip"
+            >
               <i class="fa fa-copy"></i>
             </button>
           </div>
@@ -59,7 +91,13 @@
     <div class="row mb-4">
       <div class="col-md-12 text-center">
         <h5>Activity 2: Google Quick Draw</h5>
-        <a class="btn btn-primary" href="https://quickdraw.withgoogle.com/" target="_blank" rel="noopener">Play Quick Draw</a>
+        <a
+          class="btn btn-primary"
+          href="https://quickdraw.withgoogle.com/"
+          target="_blank"
+          rel="noopener"
+          >Play Quick Draw</a
+        >
       </div>
     </div>
 
@@ -67,7 +105,13 @@
     <div class="row">
       <div class="col-md-12 text-center">
         <h5>Activity 3: Mystery Activity</h5>
-        <a class="btn btn-primary" href="https://example.com/mystery" target="_blank" rel="noopener">Go to Activity 3</a>
+        <a
+          class="btn btn-primary"
+          href="https://example.com/mystery"
+          target="_blank"
+          rel="noopener"
+          >Go to Activity 3</a
+        >
       </div>
     </div>
   </div>
@@ -80,31 +124,57 @@
 </div>
 
 <script>
+  function fallbackCopyTextToClipboard(text) {
+    var textArea = document.createElement("textarea");
+    textArea.value = text;
+    textArea.style.top = "0";
+    textArea.style.left = "0";
+    textArea.style.position = "fixed";
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+
+    try {
+      var successful = document.execCommand("copy");
+      if (successful) {
+        alert("Image link copied to clipboard: " + text);
+      }
+    } catch (err) {
+      console.error("Fallback: Oops, unable to copy", err);
+    }
+    document.body.removeChild(textArea);
+  }
+
+  function safeCopy(text) {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      fallbackCopyTextToClipboard(text);
+      return;
+    }
+    navigator.clipboard
+      .writeText(text)
+      .then(function () {
+        alert("Image link copied to clipboard: " + text);
+      })
+      .catch(function (error) {
+        console.error("Failed to copy text: ", error);
+        fallbackCopyTextToClipboard(text);
+      });
+  }
+
   // Function to copy the image links
-  document.getElementById('copyButton1').addEventListener('click', function() {
-    var imageUrl = 'https://i.natgeofe.com/n/00fc74ba-0b09-454b-b554-67578b87cb5e/43169.jpg';
-    navigator.clipboard.writeText(imageUrl).then(function() {
-        alert('Image link copied to clipboard: ' + imageUrl);
-    }).catch(function(error) {
-        console.error('Failed to copy text: ', error);
-    });
+  document.getElementById("copyButton1").addEventListener("click", function () {
+    var imageUrl =
+      "https://i.natgeofe.com/n/00fc74ba-0b09-454b-b554-67578b87cb5e/43169.jpg";
+    safeCopy(imageUrl);
   });
 
-  document.getElementById('copyButton2').addEventListener('click', function() {
-    var imageUrl = 'https://example.com/image2';
-    navigator.clipboard.writeText(imageUrl).then(function() {
-        alert('Image link copied to clipboard: ' + imageUrl);
-    }).catch(function(error) {
-        console.error('Failed to copy text: ', error);
-    });
+  document.getElementById("copyButton2").addEventListener("click", function () {
+    var imageUrl = "https://example.com/image2";
+    safeCopy(imageUrl);
   });
 
-  document.getElementById('copyButton3').addEventListener('click', function() {
-    var imageUrl = 'https://example.com/image3';
-    navigator.clipboard.writeText(imageUrl).then(function() {
-        alert('Image link copied to clipboard: ' + imageUrl);
-    }).catch(function(error) {
-        console.error('Failed to copy text: ', error);
-    });
+  document.getElementById("copyButton3").addEventListener("click", function () {
+    var imageUrl = "https://example.com/image3";
+    safeCopy(imageUrl);
   });
 </script>
