@@ -80,31 +80,62 @@
 </div>
 
 <script>
-  // Function to copy the image links
-  document.getElementById('copyButton1').addEventListener('click', function() {
-    var imageUrl = 'https://i.natgeofe.com/n/00fc74ba-0b09-454b-b554-67578b87cb5e/43169.jpg';
-    navigator.clipboard.writeText(imageUrl).then(function() {
-        alert('Image link copied to clipboard: ' + imageUrl);
-    }).catch(function(error) {
+  function safeCopy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        alert('Image link copied to clipboard: ' + text);
+      }).catch(function(error) {
         console.error('Failed to copy text: ', error);
-    });
-  });
+      });
+    } else {
+      try {
+        var textArea = document.createElement("textarea");
+        textArea.value = text;
 
-  document.getElementById('copyButton2').addEventListener('click', function() {
-    var imageUrl = 'https://example.com/image2';
-    navigator.clipboard.writeText(imageUrl).then(function() {
-        alert('Image link copied to clipboard: ' + imageUrl);
-    }).catch(function(error) {
-        console.error('Failed to copy text: ', error);
-    });
-  });
+        // Avoid scrolling to bottom
+        textArea.style.top = "0";
+        textArea.style.left = "0";
+        textArea.style.position = "fixed";
 
-  document.getElementById('copyButton3').addEventListener('click', function() {
-    var imageUrl = 'https://example.com/image3';
-    navigator.clipboard.writeText(imageUrl).then(function() {
-        alert('Image link copied to clipboard: ' + imageUrl);
-    }).catch(function(error) {
-        console.error('Failed to copy text: ', error);
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        var successful = document.execCommand('copy');
+        if (successful) {
+          alert('Image link copied to clipboard: ' + text);
+        } else {
+          console.error('Failed to copy text using execCommand');
+        }
+      } catch (err) {
+        console.error('Failed to copy text: ', err);
+      } finally {
+        if (textArea && textArea.parentNode) {
+          document.body.removeChild(textArea);
+        }
+      }
+    }
+  }
+
+  // Function to copy the image links safely
+  var btn1 = document.getElementById('copyButton1');
+  if (btn1) {
+    btn1.addEventListener('click', function() {
+      safeCopy('https://i.natgeofe.com/n/00fc74ba-0b09-454b-b554-67578b87cb5e/43169.jpg');
     });
-  });
+  }
+
+  var btn2 = document.getElementById('copyButton2');
+  if (btn2) {
+    btn2.addEventListener('click', function() {
+      safeCopy('https://example.com/image2');
+    });
+  }
+
+  var btn3 = document.getElementById('copyButton3');
+  if (btn3) {
+    btn3.addEventListener('click', function() {
+      safeCopy('https://example.com/image3');
+    });
+  }
 </script>
