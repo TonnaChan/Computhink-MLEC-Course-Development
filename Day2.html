@@ -80,31 +80,29 @@
 </div>
 
 <script>
-  // Function to copy the image links
-  document.getElementById('copyButton1').addEventListener('click', function() {
-    var imageUrl = 'https://i.natgeofe.com/n/00fc74ba-0b09-454b-b554-67578b87cb5e/43169.jpg';
-    navigator.clipboard.writeText(imageUrl).then(function() {
-        alert('Image link copied to clipboard: ' + imageUrl);
-    }).catch(function(error) {
-        console.error('Failed to copy text: ', error);
-    });
+  // Function to copy the image links safely
+  function safeCopy(imageUrl) {
+    if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(imageUrl).then(function() {
+          alert('Image link copied to clipboard: ' + imageUrl);
+      }).catch(function(error) {
+          console.error('Failed to copy text: ', error);
+      });
+    } else {
+      console.warn('Clipboard API is not available.');
+      alert('Clipboard API is not available in this context. Cannot copy link: ' + imageUrl);
+    }
+  }
+
+  document.getElementById('copyButton1')?.addEventListener('click', function() {
+    safeCopy('https://i.natgeofe.com/n/00fc74ba-0b09-454b-b554-67578b87cb5e/43169.jpg');
   });
 
-  document.getElementById('copyButton2').addEventListener('click', function() {
-    var imageUrl = 'https://example.com/image2';
-    navigator.clipboard.writeText(imageUrl).then(function() {
-        alert('Image link copied to clipboard: ' + imageUrl);
-    }).catch(function(error) {
-        console.error('Failed to copy text: ', error);
-    });
+  document.getElementById('copyButton2')?.addEventListener('click', function() {
+    safeCopy('https://example.com/image2');
   });
 
-  document.getElementById('copyButton3').addEventListener('click', function() {
-    var imageUrl = 'https://example.com/image3';
-    navigator.clipboard.writeText(imageUrl).then(function() {
-        alert('Image link copied to clipboard: ' + imageUrl);
-    }).catch(function(error) {
-        console.error('Failed to copy text: ', error);
-    });
+  document.getElementById('copyButton3')?.addEventListener('click', function() {
+    safeCopy('https://example.com/image3');
   });
 </script>
